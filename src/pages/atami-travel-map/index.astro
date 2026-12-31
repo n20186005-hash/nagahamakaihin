@@ -81,8 +81,11 @@ const faq = [
           </a>)}
         </nav>
       </div>
-      <figure>
-        <img class="mx-auto w-full max-w-md rounded-3xl" src="/images/atami-travel-map.svg" width="440" height="600" alt="北の熱海市街は西に梅園、東に海岸。南の伊豆多賀は駅の高台から東へ下ると長浜海浜公園。各線の順路は下の一覧へ。" />
+      <figure class="min-w-0">
+        <p id="map-help" class="mb-3 text-sm">地図が収まらないときは左右にスワイプ。キーボードでは地図にフォーカスを合わせ、左右の矢印キーでスクロールできます。</p>
+        <div class="map-scroll" role="region" aria-label="熱海・伊豆多賀の観光マップ" aria-describedby="map-help" tabindex="0">
+          <img class="mx-auto rounded-3xl" src="/images/atami-travel-map.svg" width="440" height="600" alt="北の熱海市街は西に梅園、東に海岸。南の伊豆多賀は駅の高台から東へ下ると長浜海浜公園。各線の順路は下の一覧へ。" />
+        </div>
         <figcaption class="mt-3 text-center text-sm">エリアと見どころの位置関係を示す略図。縮尺は一定ではありません。道順は現地の案内図でご確認ください。</figcaption>
       </figure>
     </div>
@@ -123,6 +126,9 @@ const faq = [
   <WeatherSection />
 </BaseLayout>
 <style>
+  .map-scroll { width: 100%; overflow-x: auto; }
+  .map-scroll:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  .map-scroll img { width: 440px; min-width: 440px; max-width: none; height: auto; }
   .guide p { line-height: 1.95; }
   .guide p + p, .guide h2 + p, .guide h3 + p, .guide summary + p { margin-top: .7rem; }
   .guide p a, .guide h3 a { text-decoration: underline; text-underline-offset: .25em; }
