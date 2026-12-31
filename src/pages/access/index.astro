@@ -20,6 +20,7 @@ const description = '長浜海浜公園への電車、バス、車でのアク�
           {data.access[0].steps.map((step, index) => <li class="flex items-start gap-4 rounded-2xl bg-paper p-5 shadow-card"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink font-serif text-sm text-white">{index + 1}</span><p class="pt-1 text-sm font-bold leading-7">{step}</p></li>)}
         </ol>
         <div class="mt-6 rounded-2xl bg-coral-pale p-5"><p class="text-sm leading-7 text-ink-soft"><strong class="text-ink">帰りは上り坂です。</strong> 小さな子ども連れ、大きな荷物がある場合は、歩く時間を長めに見てください。</p></div>
+        <a class="button-primary mt-6 w-full text-center" href="/atami-travel-map/">熱海・伊豆多賀の観光マップで5コースを比べる <Icon name="arrow" size={18} /></a>
       </div>
       <AccessDiagram />
     </div>

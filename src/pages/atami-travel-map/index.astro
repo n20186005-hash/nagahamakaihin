@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import WeatherSection from '@/components/WeatherSection.astro';
+
+const title = '熱海観光マップ｜電車とバスで巡る5コース';
+const description = '熱海駅から長浜海浜公園へ。文学と建築、梅園の自然、海辺、親子遊び、多賀の里山を巡る5コースを地図で比較。移動時間と入場券の要否を見て、半日の行き先を選びましょう。';
+const routes = [
+  {
+    id: 'culture', label: '文学と建築', color: '#923e2e', time: '約3〜4時間',
+    title: '物語の海岸から、文人の宿へ',
+    note: '小説や建築が好きなら午前の市街へ。お宮の松から川沿いの街並みを抜け、最後に庭を眺めてひと休み。',
+    stops: [
+      ['お宮の松・貫一お宮の像', '熱海駅から徒歩約15分', '10〜15分', '『金色夜叉』の場面を思い浮かべ、像の背後に広がる海を見る。屋外見学は無料。', 'spot/113'],
+      ['糸川遊歩道', '海沿いを南へ徒歩10〜15分', '15〜25分', '河口から上流へ。橋ごとに川と商店街の見え方が変わる。桜の季節は立ち止まる場所を選ぼう。通行無料。', 'event/208'],
+      ['起雲閣', '川を離れ清水町方面へ徒歩10〜15分', '45〜60分', '別荘から旅館へと移り変わった建物。和館と洋館で窓越しの庭を見比べる。一般は有料。', 'spot/114'],
+    ],
+    tip: '起雲閣は原則水曜休館（祝日は開館）。個人見学は当日の入館券で。昼食後に回す場合は最終入館を先に確認しよう。帰りは起雲閣前から熱海駅方面のバスで約10〜15分。'
+  },
+  {
+    id: 'nature', label: '自然観察', color: '#346640', time: '約2〜2時間半',
+    title: '熱海梅園で、川沿いの木々を読む',
+    note: '花の時季以外にも歩きたい人へ。熱海駅から「相の原団地」行きで約15分、「梅園」下車。以下はすべて同じ園内で、橋や滝に別料金はかからない。',
+    stops: [
+      ['漸佳橋（ざんかばし）', '正面入口から徒歩約5分', '10〜15分', '午前の光で古い梅の幹に注目。枝がどちらに伸びるか、水辺と斜面で比べてみよう。', 'spot/105'],
+      ['迎月橋（げいげつばし）', '園路を奥へ徒歩約5分', '10〜15分', '五橋の二つ目。初夏はせせらぎに映る新緑、晩秋は水面に浮かぶ葉を探す。', 'spot/105'],
+      ['梅見の滝', '案内板に沿って徒歩5〜10分', '10〜15分', '水しぶきの近くと日なたで葉の色を見比べる。人工の滝なのでポンプ調整中は水が流れないことも。', 'spot/105'],
+    ],
+    tip: '通常は無料。梅まつり中は有料の時間帯があるので当日の入口表示を確認。混雑時は先に帰りの便を決め、正面入口までの戻りに15分、熱海駅までのバスに約15分を取ろう。'
+  },
+  {
+    id: 'shore', label: '海辺散歩', color: '#175b87', time: '約1時間半〜2時間',
+    title: '白い砂浜からレンガと石のデッキへ',
+    note: '朝の写真散歩なら熱海駅から市街の海へ。長浜とは別の浜。水に入らずに歩く無料のコースで、散策の予約は不要。',
+    stops: [
+      ['熱海サンビーチ', '熱海駅から徒歩約15〜20分', '15〜20分', '朝日が差す時間は海を背に振り返ると、ヤシ並木とホテル街にも光が当たる。', 'spot/119'],
+      ['親水公園・スカイデッキ', '砂浜の南端から徒歩5〜10分', '10〜15分', 'レンガの広場へ。ムーンテラス付近から今歩いた浜の弧を眺める。', 'spot/121'],
+      ['レインボーデッキ', '海沿いをさらに徒歩約5分', '10〜15分', '石を基調にした二つ目のデッキ。マリーナの船と山の稜線を一枚に。', 'spot/121'],
+    ],
+    tip: '親水公園付近から熱海駅へはバスで約10〜15分。花火の日は場所取りや通行規制の前に散歩を済ませ、強風時はデッキに出ず日を改めよう。'
+  },
+  {
+    id: 'family', label: '親子遊び', color: '#924f09', time: '約2時間半〜3時間半',
+    title: '長浜で遊具、芝生、砂遊びの順に',
+    note: '着替えを一度で済ませたい家族向け。熱海駅から長浜までバスで往復し、午前中に遊具へ。園内のこの三か所で遊ぶのに入場券や予約は不要。',
+    stops: [
+      ['長浜海浜公園の大型遊具', '長浜バス停から園内へ徒歩5〜10分', '20〜30分', '遊具の対象年齢と表面の熱さを確認。きょうだいで別々に遊ぶ前に集合場所を決める。', '/family/'],
+      ['芝生広場', '園内を徒歩約5分', '15〜25分', '砂が付く前に飲み物と軽食を。日陰が少ない日は短めに切り上げる。', '/family/'],
+      ['長浜の砂浜', '芝生から海側へ徒歩約5分', '20〜30分', '乾いた砂の上で貝殻探し。着替えと足洗いに別途15分ほど残す。', '/beach/'],
+    ],
+    tip: '泳ぐ日は遊泳可否と監視時間を先に確認。有料温水シャワーの営業は季節で変わる。疲れたら砂浜を省き、上り坂のある駅へ戻らず「長浜」からバスで帰ろう。'
+  },
+  {
+    id: 'country', label: '里山と特設市', color: '#694585', time: '約2時間半〜3時間半',
+    title: '多賀の高台で湾を見て、地元の市へ',
+    note: '地元の味を探すなら、ながはま特設市の開催日に。熱海駅から伊東線で伊豆多賀駅へ。通学の時間を外し、午前中のうちに坂を下りる。',
+    stops: [
+      ['四季の道・駅側入口', '伊豆多賀駅から徒歩約1分', '5〜10分', '熱海高校へ続く生活道。桜の種類で違う花の時季を観察しながら進む。散策無料。', '/nearby/shiki-no-michi/'],
+      ['四季の道・展望広場', '中ほどまで坂道を徒歩10〜15分', '10〜15分', '枝の向こうに多賀湾を探す。見晴らしを楽しんだら駅側へ折り返す。展望無料。', '/nearby/shiki-no-michi/'],
+      ['ながはま特設市', '駅へ徒歩10〜15分、長浜へ下ってさらに約10分', '30〜45分', 'うみえ～る長浜で地場産品を見て回る。入場予約は不要、買い物は別料金。', 'event/202'],
+    ],
+    tip: '特設市は不定期。出発前に開催日と終了時刻を確認し、休みなら長浜の芝生でお弁当に。帰りは伊豆多賀駅まで上りに15〜20分を取り、電車で熱海へ。'
+  }
+];
+const faq = [
+  ['熱海駅から90分で戻れるのは？', '市街の海辺がおすすめ。サンビーチとスカイデッキで折り返し、帰りのバスを先に確認。長浜での遊びは移動に余裕のある日に。'],
+  ['車なしで梅園と長浜を一日で回れる？', '午前に梅園を歩き、来宮駅まで徒歩約10〜15分。伊東線の伊東方面で次の伊豆多賀駅へ。昼食と列車待ちを含めて一日取り、午後は長浜だけに絞りましょう。'],
+  ['ベビーカーで四季の道も歩ける？', '坂や階段があるので、ベビーカー中心なら長浜で下車して芝生広場へ。砂の上に入る手前で交代して子どもを見守ると動きやすくなります。'],
+  ['桜と特設市を両方楽しむには？', '冬のあたみ桜の開花情報と市の開催日を照合します。糸川の桜まつりと多賀の開花は別々に確認。特設市だけが目的なら四季の道を通らず直接長浜へ。'],
+];
+---
+<BaseLayout title={title} description={description}>
+  <div class="guide container-site py-12">
+    <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+      <div>
+        <p class="font-bold text-sea-dark">熱海駅発・半日の旅</p>
+        <h1 class="mt-4 font-serif text-3xl font-semibold leading-snug sm:text-5xl">熱海・伊豆多賀の観光マップ<br />海と坂を巡る5コース</h1>
+        <p class="body-copy mt-6">駅に戻るまでの時間で行き先を決めましょう。短時間なら市街の海辺、本や花が好きなら起雲閣や梅園へ。遊具と砂浜で遊ぶ日や、里山から湾を眺めたい日は南の伊豆多賀へ向かいます。</p>
+        <nav aria-label="コースを選択" class="mt-6 grid gap-2">
+          {routes.map((route, i) => <a class="pick" href={'#' + route.id}>
+            <span style={{color: route.color}}>0{i + 1}　{route.label}</span><span>{route.time} ↓</span>
+          </a>)}
+        </nav>
+      </div>
+      <figure>
+        <img class="mx-auto w-full max-w-md rounded-3xl" src="/images/atami-travel-map.svg" width="440" height="600" alt="北の熱海市街は西に梅園、東に海岸。南の伊豆多賀は駅の高台から東へ下ると長浜海浜公園。各線の順路は下の一覧へ。" />
+        <figcaption class="mt-3 text-center text-sm">エリアと見どころの位置関係を示す略図。縮尺は一定ではありません。道順は現地の案内図でご確認ください。</figcaption>
+      </figure>
+    </div>
+    <section class="my-10 rounded-3xl bg-sea-pale p-6">
+      <h2 class="font-serif text-2xl">熱海駅から、どちらへ？</h2>
+      <p>市街へは駅から下り、帰りは<a href="https://www.ataminews.gr.jp/spot/175">路線バス</a>を使うと坂道を減らせます。多賀の高台へはJR伊東線で約10分。<a href="/nearby/izu-taga-station/">伊豆多賀駅</a>から海までは下り徒歩約10分です。</p>
+      <p>長浜へ直行するなら網代方面の「長浜」停車便で<a href="https://izutaga.jp/m/menu.php?now=853&amp;obj=153">約20分が目安</a>。<a href="https://transfer-cloud.navitime.biz/tokaibus/courses?busstop=00470024">東海バスの帰りの時刻</a>と<a href="/access/">駅からの行き方</a>を保存しておきましょう。</p>
+      <p>総時間は熱海駅からの往復と短い休憩・待ち時間を含む計画例です。区間の分数は移動の目安。食事には別に45〜60分、夏や<a href="/fireworks/">花火開催日</a>の渋滞にはさらに余裕を。</p>
+    </section>
+    {routes.map((route, i) => (
+      <section id={route.id} class="soft-card mb-8 scroll-mt-28 p-6 sm:p-9">
+        <p class="font-bold" style={{color: route.color}}>0{i + 1}　{route.label} ／ {route.time}</p>
+        <h2 class="mt-2 font-serif text-2xl font-semibold">{route.title}</h2>
+        <p>{route.note}</p>
+        <ol class="my-6 grid gap-6 lg:grid-cols-3">
+          {route.stops.map(([name, travel, stay, detail, link], index) => (
+            <li class="border-t-2 pt-4" style={{borderColor: route.color}}>
+              <h3 class="text-lg font-bold">{index + 1}. <a href={link.startsWith('/') ? link : 'https://www.ataminews.gr.jp/' + link}>{name}</a></h3>
+              <p class="text-sm font-bold">{travel}<br />滞在 {stay}</p>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="rounded-2xl bg-sand p-5">{route.tip}</p>
+      </section>
+    ))}
+    <section class="my-10">
+      <h2 class="font-serif text-2xl">出発前にそろえるもの</h2>
+      <p>交通系ICの残額を確認し、バスや市で使う小銭も用意。通信が不安な場所に備え、乗り場と予約画面は端末に保存します。海外からなら旅券・保険の連絡先と、日本のAタイプに合う充電器も忘れずに。</p>
+      <p><a href="https://www.ataminews.gr.jp/spot/684">長浜の開設情報</a>を確認し、波が高い日は水際を離れましょう。津波警報時は海岸から高台へ。救急・消防は119、警察は110です。</p>
+    </section>
+    <section>
+      <h2 class="mb-5 font-serif text-2xl">よくある質問</h2>
+      {faq.map(([question, answer]) => <details class="border-t border-ink/20 py-4"><summary class="cursor-pointer font-bold">{question}</summary><p>{answer}</p></details>)}
+      <a class="button-secondary mt-6" href="/nearby/">多賀・網代の周辺散策ガイドへ</a>
+    </section>
+  </div>
+  <WeatherSection />
+</BaseLayout>
+<style>
+  .guide p { line-height: 1.95; }
+  .guide p + p, .guide h2 + p, .guide h3 + p, .guide summary + p { margin-top: .7rem; }
+  .guide p a, .guide h3 a { text-decoration: underline; text-underline-offset: .25em; }
+  .pick { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem; min-height: 3.5rem; padding: .75rem 1rem; border-radius: 1rem; background: var(--color-paper); font-weight: 700; }
+  .pick:hover { background: var(--color-sea-pale); }
+  .guide :is(a, summary):focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+</style>
