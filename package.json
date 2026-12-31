@@ -13,14 +13,21 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.1.6",
+    "astro": "7.5.5",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
-    "wrangler": "^4.115.0"
+    "wrangler": "4.177.0"
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "svgo@4.1.0>css-select": "7.0.0",
+      "svgo@4.1.0>css-what": "8.1.0",
+      "miniflare@5.20261217.1>ws": "8.23.4"
+    }
   }
 }
